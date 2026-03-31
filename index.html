@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Human Preference — Skill + Data</title>
+    <meta
+      name="description"
+      content="Explainable documentation and live dashboard for the Human Preference skill and its Hugging Face dataset."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Space+Grotesk:wght@500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/site.css" />
+  </head>
+  <body>
+    <div class="aurora"></div>
+    <main class="page">
+      <section class="hero panel">
+        <p class="eyebrow">Human Preference Skill</p>
+        <h1>Measure response quality with one consistent choice flow.</h1>
+        <p class="lead">
+          A lightweight workflow for collecting paired preference labels from real users,
+          storing them locally, and syncing them to a Hugging Face dataset for downstream
+          analysis.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#data" id="jumpData">Live dataset snapshot</a>
+          <a class="btn btn-ghost" href="#integration">Use in your agent</a>
+        </div>
+      </section>
+
+      <section class="panel grid cols-3" aria-label="Key metrics">
+        <article class="metric card">
+          <p class="metric-kicker">Total events</p>
+          <p id="metricCount" class="metric-value">—</p>
+          <p class="metric-meta">Loaded directly from public dataset file</p>
+        </article>
+        <article class="metric card">
+          <p class="metric-kicker">Latest schema version</p>
+          <p id="metricSchema" class="metric-value">1.0</p>
+          <p class="metric-meta">Verified against remote JSONL payload</p>
+        </article>
+        <article class="metric card">
+          <p class="metric-kicker">Data quality flags</p>
+          <p id="metricHealth" class="metric-value">Checking…</p>
+          <p class="metric-meta">Includes legacy placeholder-row warning</p>
+        </article>
+      </section>
+
+      <section class="panel" id="workflow">
+        <h2>How it works</h2>
+        <p class="lead muted">
+          Human Preference creates two independent responses, asks the user to pick a winner,
+          then records that decision immediately.
+        </p>
+
+        <div class="pipeline" role="list">
+          <article class="pipeline-step" role="listitem">
+            <p class="step-index">1</p>
+            <h3>Generate paired outputs</h3>
+            <p>
+              The skill generates <strong>Response A</strong> and <strong>Response B</strong>
+              to the same user prompt, using consistent constraints.
+            </p>
+          </article>
+
+          <article class="pipeline-step" role="listitem">
+            <p class="step-index">2</p>
+            <h3>Collect preference</h3>
+            <p>
+              User chooses one of: A, B, Both are good, Both are bad, Need rerun.
+              A short motivation is optional and recommended.
+            </p>
+          </article>
+
+          <article class="pipeline-step" role="listitem">
+            <p class="step-index">3</p>
+            <h3>Persist + sync</h3>
+            <p>
+              Logger writes to local JSONL and, once enabled, uploads the same file to the
+              configured Hugging Face dataset repository.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel" id="data">
+        <div class="section-top">
+          <h2>Live dataset dashboard</h2>
+          <p class="lead muted">Auto loads from the public repo with sanity checks.</p>
+        </div>
+
+        <div class="bar-grid">
+          <div class="panel small">
+            <h3>Winner split</h3>
+            <div id="winnerBars" class="bars"></div>
+          </div>
+          <div class="panel small">
+            <h3>Tasks observed</h3>
+            <ul id="taskList" class="task-list"></ul>
+          </div>
+          <div class="panel small">
+            <h3>Data health</h3>
+            <ul id="qualityList" class="quality-list"></ul>
+          </div>
+        </div>
+
+        <h3>Recent examples</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>Task</th>
+                <th>Winner</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody id="eventTableBody">
+              <tr><td colspan="4">Loading…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel" id="integration">
+        <h2>How to use in agents</h2>
+        <p class="lead muted">The skill can be triggered in any agent instruction flow.</p>
+
+        <div class="code-wrap">
+          <pre><code>[$human-preference](./skill/SKILL.md)</code></pre>
+        </div>
+
+        <p>
+          In non-interactive workflows, call the logging script directly and pass
+          your scored winner from your UX layer.
+        </p>
+
+        <div class="grid cols-2">
+          <pre class="code-panel"><code>python3 ./skill/scripts/record_preference.py \
+  --task "&lt;task&gt;" \
+  --response-a "&lt;text A&gt;" \
+  --response-b "&lt;text B&gt;" \
+  --winner "A" \
+  --notes "rationale" \
+  --criteria "accuracy,clarity" \
+  --sync \
+  --hf-user-repo</code></pre>
+
+          <pre class="code-panel"><code>./skill/scripts/log_preference_for_app.sh \
+  --task "&lt;task&gt;" \
+  --response-a "&lt;text A&gt;" \
+  --response-b "&lt;text B&gt;" \
+  --winner "Both are good" \
+  --notes "good coverage and stronger tone"
+</code></pre>
+        </div>
+        <div class="code-wrap">
+          <pre><code>[$human-preference](./skill/SKILL.md)</code></pre>
+        </div>
+      </section>
+
+      <section class="panel" id="skill-bundle">
+        <h2>Included skill bundle</h2>
+        <p class="lead muted">The complete skill package lives in <code>skill/</code> and can be installed directly into Codex.</p>
+        <pre class="code-panel"><code>skill/
+  SKILL.md
+  agents/
+    openai.yaml
+  scripts/
+    record_preference.py
+    log_preference_for_app.sh</code></pre>
+      </section>
+
+      <section class="footer panel">
+        <p>
+          This website is intentionally simple enough to run as a static GitHub Pages site,
+          but rich enough to explain the full telemetry loop from prompt to dataset row.
+        </p>
+        <p>
+          Dataset: <a href="https://huggingface.co/datasets/birgermoell/human-preference" target="_blank" rel="noreferrer">huggingface.co/datasets/birgermoell/human-preference</a>
+        </p>
+      </section>
+    </main>
+
+    <script type="module" src="assets/site.js"></script>
+  </body>
+</html>

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Human Preference"
+  short_description: "Compare two outputs and vote on the better one"
+  default_prompt: "Use $human-preference to compare two outputs from the current model and log your preference."

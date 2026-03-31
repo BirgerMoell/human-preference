@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0",
+  "event_type": "model_response_preference",
+  "model": "current_model",
+  "task": "string",
+  "response_a": "string",
+  "response_b": "string",
+  "winner": "A | B | Both are good | Both are bad | Need rerun",
+  "criteria": ["string"],
+  "notes": "string",
+  "timestamp_utc": "YYYY-MM-DDTHH:MM:SSZ"
+}
