@@ -152,3 +152,15 @@ Then open a task using:
 ```text
 [$human-preference](./skill/SKILL.md)
 ```
+
+## Use git normally
+
+From this folder:
+
+```bash
+cd /path/to/human-preference
+git remote add origin <your-repo-url>
+git push -u origin main
+```
+
+After this, you can keep using normal git commands (`git add`, `git commit`, `git push`) as usual.
