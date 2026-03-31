@@ -1,5 +1,13 @@
 # Human Preference Skill Repo
 
+<p align="center">
+  <a href="https://birgermoell.github.io/human-preference/">
+    <img alt="GitHub Pages" src="https://img.shields.io/badge/GitHub-Pages-121013?logo=github&logoColor=white">
+  </a>
+</p>
+
+Live site: https://birgermoell.github.io/human-preference/
+
 A polished, GitHub-ready reference implementation for the **Human Preference** Codex skill.
 
 This repo documents how the skill works, how it logs preference data, and how you can call it from other agents.
@@ -139,6 +147,10 @@ python3 skill/scripts/record_preference.py \
 
 This repo includes a workflow in `.github/workflows/deploy-pages.yml`.
 Push to `main` and the workflow will publish `index.html` automatically.
+
+Once enabled in repository settings, the site should be available at:
+
+- https://birgermoell.github.io/human-preference/
 
 ## Install the skill into Codex
 
